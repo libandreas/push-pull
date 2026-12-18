@@ -5,6 +5,7 @@
 **/test-files/**
 **/tools/**
 **/build-*.js
+!common/build-publish-chrome.js
 common/publish-jetbrains.js
 **/*.zip
 **/*.vsix

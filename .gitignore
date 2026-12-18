@@ -7,3 +7,8 @@ rclone.conf
 .skia/
 .well-known/
 common/ftp.php
+
+# Generated extension packages
+/output.zip
+/output.vsix
+/output-jetbrains.zip
