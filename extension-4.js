@@ -201,17 +201,17 @@ async function compareReadOnlyFile(localUri, source) {
 async function runRcloneMany(action, uri, selectedUris, expectedType = vscode.FileType.File) {
 	activeTransfers += 1;
 	try {
-		const itemUris = getSelectedFileUris(uri, selectedUris);
-		if (itemUris.some((itemUri) => path.basename(itemUri.fsPath).toLowerCase() === "rclone.conf")) {
-			throw new Error("rclone.conf is private and cannot be transferred.");
-		}
+		const selected = getSelectedFileUris(uri, selectedUris);
 
-		if (!itemUris.length) {
+		if (!selected.length) {
 			vscode.window.showWarningMessage(expectedType === vscode.FileType.Directory
 				? "Select a folder first."
 				: "Open or select a file first.");
 			return;
 		}
+
+		const itemUris = selected.filter((item) => path.basename(item.fsPath).toLowerCase() !== "rclone.conf");
+		if (!itemUris.length) return;
 
 		if (action === "download" && await runReadOnlyDownload(itemUris, expectedType)) {
 			return;

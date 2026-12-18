@@ -1,4 +1,4 @@
-# Push & Pull: FTP & SFTP File Transfer
+# Rclone FTP & SFTP File Transfer / Push & Pull
 
 **Push & Pull is an SFTP, FTP and WebDAV client for Visual Studio Code and JetBrains IDEs.** Upload, download, sync folders and compare local and remote files directly from your desktop IDE. Powered by rclone, with support for other cloud storage services.
 

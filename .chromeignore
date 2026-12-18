@@ -5,6 +5,7 @@
 **/test-files/**
 **/tools/**
 **/build-*.js
+common/publish-jetbrains.js
 **/*.zip
 **/*.vsix
 **/.gradle/**

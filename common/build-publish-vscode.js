@@ -75,6 +75,13 @@ async function main() {
 		await fs.writeFile(lockPath, `${JSON.stringify(lockJson, null, '\t')}\n`, 'utf8');
 	}
 
+	for (const fileName of entries.filter(name => /^manifest(?:-\d+)?\.webmanifest$/i.test(name))) {
+		const manifestPath = path.join(projectRoot, fileName);
+		const manifest = JSON.parse((await fs.readFile(manifestPath, 'utf8')).replace(/^\uFEFF/, ''));
+		manifest.version = version;
+		await fs.writeFile(manifestPath, `${JSON.stringify(manifest, null, '\t')}\n`, 'utf8');
+	}
+
 	const outputPath = path.join(projectRoot, 'output.vsix');
 	console.log(`Build | project=${folderName} | version=${version} | output=${outputPath}`);
 	await runVsce(cliPath, projectRoot, [

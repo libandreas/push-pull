@@ -1,6 +1,6 @@
 {
 	"name": "push-pull",
-	"displayName": "Push & Pull: FTP & SFTP File Transfer",
+	"displayName": "Rclone FTP & SFTP File Transfer / Push & Pull",
 	"description": "FTP, SFTP and WebDAV client for VS Code. Upload, download, sync folders and compare local and remote files. Powered by rclone.",
 	"keywords": [
 		"sftp",
@@ -20,7 +20,7 @@
 		"rclone",
 		"s3"
 	],
-	"version": "26.11.4",
+	"version": "26.12.0",
 	"publisher": "pa-andreas",
 	"license": "GPL-3.0-or-later",
 	"bugs": {

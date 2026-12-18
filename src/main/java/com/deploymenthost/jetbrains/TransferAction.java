@@ -81,6 +81,11 @@ abstract class TransferAction extends AnAction {
             return;
         }
 
+        selectedFiles = selectedFiles.stream()
+            .filter(file -> !file.getName().equalsIgnoreCase("rclone.conf"))
+            .toList();
+        if (selectedFiles.isEmpty()) return;
+
         if (!selectedFiles.stream().allMatch(this::isExpectedTarget)) {
             showNotification(
                 project,

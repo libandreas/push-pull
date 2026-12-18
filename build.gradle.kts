@@ -1,3 +1,5 @@
+import java.io.File
+
 buildscript {
     repositories {
         mavenCentral()
@@ -13,7 +15,7 @@ plugins {
 }
 
 group = "com.deploymenthost"
-version = "26.11.0"
+version = "26.12.0"
 
 val userProfile = System.getenv("USERPROFILE") ?: System.getProperty("user.home")
 val localProjectBuildRoot = file("$userProfile/ceres-assistant-build - Push & Pull")
@@ -70,11 +72,13 @@ tasks {
             .toList()
 
         eachFile {
-            val sourcePath = file.relativeTo(projectDirectory).invariantSeparatorsPath
+            if (!file.startsWith(projectDirectory)) return@eachFile
+            val sourcePath = file.relativeTo(projectDirectory).path
             var ignored = false
             for (rule in ignoreRules) {
                 val included = rule.startsWith("!")
                 val pattern = rule.removePrefix("!").removePrefix("/")
+                    .replace('/', File.separatorChar)
                 if (org.apache.tools.ant.types.selectors.SelectorUtils.matchPath(pattern, sourcePath, false)) {
                     ignored = !included
                 }

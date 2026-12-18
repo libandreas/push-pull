@@ -133,7 +133,7 @@ final class RcloneTransferService {
         }
 
         if (item.rootPath().resolve(item.relativePath()).getFileName().toString().equalsIgnoreCase("rclone.conf")) {
-            throw new IllegalStateException("rclone.conf is private and cannot be transferred.");
+            return;
         }
         List<String> defaultArguments = defaultArguments(item.configPath(), item.directory() ? Math.max(1, transfers) : 0, checkers);
         List<String> arguments = direction == TransferAction.Direction.UPLOAD
