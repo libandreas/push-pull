@@ -27,8 +27,9 @@
 
 ## Git
 
-- After local edits to files intended for GitHub, name the repository, branch and affected files. Ask whether to pull, commit and push, then wait unless already authorized for this task. Builds and past approvals grant no permission.
-- A GitHub publication request covers the normal pull, commit and push once. A commit request alone excludes push. Server uploads require separate approval.
+- After local edits to files intended for GitHub, name the repository, branch and affected files. Ask “Should I commit and sync?” and wait unless already authorized for this task. Builds and past approvals grant no permission.
+- For each authorized GitHub publication, stage and commit only the intended changes with a descriptive message. To sync, run `git pull` using the configured Git settings, then run `git push` once. Stop and report any errors or conflicts before pushing. If the user explicitly requests commit and push, skip the pull.
+- A commit request alone authorizes staging and committing only the intended changes. Server uploads require separate approval.
 
 ## Uploading changes to the shared server
 

@@ -60,33 +60,30 @@ intellijPlatform {
     }
 }
 
+val ignoreFile = layout.projectDirectory.file(".vscodeignore")
+val ignoreRules = providers.fileContents(ignoreFile).asText.get()
+    .lineSequence()
+    .map { it.trim() }
+    .filter { it.isNotEmpty() && !it.startsWith("#") }
+    .toList()
+
+sourceSets.main {
+    resources.exclude { entry ->
+        if (entry.isDirectory) return@exclude false
+        val sourcePath = entry.file.relativeTo(projectDir).path
+        val rule = ignoreRules.lastOrNull {
+            val pattern = it.removePrefix("!").removePrefix("/")
+                .replace('/', File.separatorChar)
+            org.apache.tools.ant.types.selectors.SelectorUtils.matchPath(pattern, sourcePath, false)
+        }
+        rule != null && !rule.startsWith("!")
+    }
+}
+
 tasks {
     processResources {
         includeEmptyDirs = false
-        val projectDirectory = layout.projectDirectory.asFile
-        inputs.file(layout.projectDirectory.file(".vscodeignore"))
-        val ignoreRules = providers.fileContents(layout.projectDirectory.file(".vscodeignore")).asText.get()
-            .lineSequence()
-            .map { it.trim() }
-            .filter { it.isNotEmpty() && !it.startsWith("#") }
-            .toList()
-
-        eachFile {
-            if (!file.startsWith(projectDirectory)) return@eachFile
-            val sourcePath = file.relativeTo(projectDirectory).path
-            var ignored = false
-            for (rule in ignoreRules) {
-                val included = rule.startsWith("!")
-                val pattern = rule.removePrefix("!").removePrefix("/")
-                    .replace('/', File.separatorChar)
-                if (org.apache.tools.ant.types.selectors.SelectorUtils.matchPath(pattern, sourcePath, false)) {
-                    ignored = !included
-                }
-            }
-            if (ignored) {
-                exclude()
-            }
-        }
+        inputs.file(ignoreFile)
     }
 
     withType<JavaCompile> {
